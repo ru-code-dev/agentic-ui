@@ -1,0 +1,78 @@
+{
+  "name": "atomic-a2ui",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "files": [
+    "dist",
+    "patches"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    },
+    "./tooling": {
+      "types": "./dist/tooling.d.mts",
+      "import": "./dist/tooling.mjs"
+    },
+    "./raw-text": {
+      "types": "./dist/raw-text.d.mts",
+      "import": "./dist/raw-text.mjs"
+    },
+    "./catalog.json": "./dist/catalog.json",
+    "./prompt.md": "./dist/prompt.md",
+    "./contract-version.json": "./dist/contract-version.json"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsgo -p tsconfig.json && tsgo -p tsconfig.test.json",
+    "test": "vp test run --coverage --reporter=verbose",
+    "lint": "vp lint -c .oxlintrc.json --deny-warnings --report-unused-disable-directives",
+    "fmt": "vp fmt -c .oxfmtrc.json",
+    "fmt:check": "vp fmt --check -c .oxfmtrc.json"
+  },
+  "dependencies": {
+    "@a2ui/agent": "0.0.2",
+    "@a2ui/react": "0.14.0",
+    "@a2ui/web_core": "0.14.0",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@chakra-ui/descendant": "2.1.4",
+    "@chakra-ui/react": "1.8.9",
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@types/node": "24.12.4",
+    "@types/react": "18.3.31",
+    "@types/react-dom": "18.3.7",
+    "@typescript/native-preview": "7.0.0-dev.20260604.1",
+    "@vitest/coverage-v8": "4.1.9",
+    "framer-motion": "6.5.1",
+    "jsdom": "26.1.0",
+    "oxlint": "1.63.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "tsdown": "0.20.3",
+    "typescript": "5.9.3",
+    "unrun": "0.2.39",
+    "vite": "npm:@voidzero-dev/vite-plus-core@0.2.2",
+    "vite-plus": "0.2.2"
+  },
+  "peerDependencies": {
+    "@chakra-ui/react": "^1.8.0",
+    "@emotion/react": "^11.0.0",
+    "@emotion/styled": "^11.0.0",
+    "framer-motion": "^6.5.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0"
+  },
+  "engines": {
+    "node": ">=22.16"
+  },
+  "packageManager": "pnpm@10.15.0"
+}

@@ -1,0 +1,55 @@
+{
+  "ignorePatterns": ["dist", "node_modules", "coverage", "lint/fixtures"],
+  "plugins": ["eslint", "oxc", "react", "unicorn", "typescript", "import"],
+  "jsPlugins": ["./lint/oxlint-plugin.mjs"],
+  "categories": {
+    "correctness": "warn",
+    "suspicious": "warn",
+    "perf": "warn"
+  },
+  "rules": {
+    "react-in-jsx-scope": "off",
+    "eslint/no-shadow": "off",
+    "eslint/no-await-in-loop": "off",
+    "eslint/no-underscore-dangle": "off",
+    "import/no-namespace": "error",
+    "atomic/no-export-star": "error",
+    "atomic/effect-block-body": "error",
+    "import/no-unassigned-import": [
+      "warn",
+      {
+        "allow": ["**/*.css"]
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["src/**/*.{ts,tsx}"],
+      "rules": {
+        "eslint/no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@chakra-ui/*", "@emotion/*", "framer-motion"],
+                "message": "atomic-a2ui: import Chakra only in src/components/."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/components/**/*.{ts,tsx}"],
+      "rules": {
+        "eslint/no-restricted-imports": "off"
+      }
+    },
+    {
+      "files": ["src/components/index.ts", "src/components/schemas.ts"],
+      "rules": {
+        "import/no-namespace": "off"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "event": "confirm-order",
+  "messages": [
+    {
+      "version": "v0.9",
+      "updateDataModel": {
+        "surfaceId": "order-checkout",
+        "path": "/status",
+        "value": "Заказ подтверждён · курьер приедет 18:00–20:00"
+      }
+    },
+    {
+      "version": "v0.9",
+      "updateDataModel": {
+        "surfaceId": "order-checkout",
+        "path": "/order/customer/tier",
+        "value": "Gold · +234 бонуса"
+      }
+    }
+  ]
+}

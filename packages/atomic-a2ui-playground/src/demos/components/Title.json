@@ -1,0 +1,28 @@
+{
+  "name": "Title",
+  "description": "Заголовки разного размера",
+  "messages": [
+    {
+      "version": "v0.9",
+      "createSurface": { "surfaceId": "title-ex", "catalogId": "urn:atomic-a2ui:v1" }
+    },
+    {
+      "version": "v0.9",
+      "updateComponents": {
+        "surfaceId": "title-ex",
+        "components": [
+          {
+            "id": "root",
+            "component": "Flex",
+            "direction": "column",
+            "gap": "2",
+            "children": ["lg", "md", "sm"]
+          },
+          { "id": "lg", "component": "Title", "text": "Личный кабинет", "size": "lg" },
+          { "id": "md", "component": "Title", "text": "Настройки уведомлений", "size": "md" },
+          { "id": "sm", "component": "Title", "text": "SMS и Push", "size": "sm" }
+        ]
+      }
+    }
+  ]
+}

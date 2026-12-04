@@ -1,0 +1,7 @@
+{
+  "catalogId": "urn:atomic-a2ui:v1",
+  "title": { "component": "Title", "text": "Заявка на карту", "size": "lg" },
+  "name": { "component": "Caption", "text": { "path": "/form/name" } },
+  "initialName": "Анна",
+  "context": { "source": "e2e", "name": { "path": "/form/name" } }
+}

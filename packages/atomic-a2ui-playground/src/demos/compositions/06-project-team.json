@@ -1,0 +1,110 @@
+{
+  "name": "Команда проекта",
+  "description": "Вложенный проект и участники списком по шаблону: у каждого свои вложенные контакты и кнопка с контекстом из его данных",
+  "messages": [
+    {
+      "version": "v0.9",
+      "createSurface": { "surfaceId": "project-team", "catalogId": "urn:atomic-a2ui:v1" }
+    },
+    {
+      "version": "v0.9",
+      "updateDataModel": {
+        "surfaceId": "project-team",
+        "path": "/",
+        "value": {
+          "project": {
+            "name": "Мобильное приложение 2.0",
+            "owner": { "name": "Пётр Смирнов", "email": "p.smirnov@example.com" },
+            "stage": "Разработка · спринт 4"
+          },
+          "members": [
+            {
+              "name": "Мария Орлова",
+              "role": "Дизайнер",
+              "contact": { "email": "m.orlova@example.com", "phone": "+7 900 111-22-33" }
+            },
+            {
+              "name": "Игорь Белов",
+              "role": "Разработчик",
+              "contact": { "email": "i.belov@example.com", "phone": "+7 900 444-55-66" }
+            },
+            {
+              "name": "Софья Лебедева",
+              "role": "Тестировщик",
+              "contact": { "email": "s.lebedeva@example.com", "phone": "+7 900 777-88-99" }
+            }
+          ],
+          "note": "Выберите, с кем связаться"
+        }
+      }
+    },
+    {
+      "version": "v0.9",
+      "updateComponents": {
+        "surfaceId": "project-team",
+        "components": [
+          {
+            "id": "root",
+            "component": "Flex",
+            "direction": "column",
+            "gap": "4",
+            "p": "6",
+            "children": ["heading", "stage", "owner", "members", "note"]
+          },
+          {
+            "id": "heading",
+            "component": "Title",
+            "text": { "path": "/project/name" },
+            "size": "lg"
+          },
+          { "id": "stage", "component": "Caption", "text": { "path": "/project/stage" } },
+          { "id": "owner", "component": "Text", "text": { "path": "/project/owner/name" } },
+          {
+            "id": "members",
+            "component": "Flex",
+            "direction": "column",
+            "gap": "3",
+            "children": { "componentId": "member", "path": "/members" }
+          },
+          {
+            "id": "member",
+            "component": "Flex",
+            "direction": "row",
+            "gap": "4",
+            "align": "center",
+            "justify": "space-between",
+            "children": ["member-info", "member-contact"]
+          },
+          {
+            "id": "member-info",
+            "component": "Flex",
+            "direction": "column",
+            "gap": "0",
+            "children": ["member-name", "member-role", "member-email"]
+          },
+          { "id": "member-name", "component": "Text", "text": { "path": "name" } },
+          { "id": "member-role", "component": "Caption", "text": { "path": "role" } },
+          { "id": "member-email", "component": "Caption", "text": { "path": "contact/email" } },
+          {
+            "id": "member-contact",
+            "component": "Button",
+            "label": "Связаться",
+            "size": "sm",
+            "action": {
+              "event": {
+                "name": "contact-member",
+                "context": {
+                  "name": { "path": "name" },
+                  "email": { "path": "contact/email" },
+                  "phone": { "path": "contact/phone" },
+                  "projectOwner": { "path": "/project/owner/email" }
+                }
+              }
+            }
+          },
+          { "id": "note", "component": "Caption", "text": { "path": "/note" } }
+        ]
+      }
+    }
+  ]
+}

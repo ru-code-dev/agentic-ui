@@ -1,0 +1,16 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "module": "Preserve",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["vite-plus/client"],
+    "paths": {
+      "@chakra-ui/descendant/src/*": [
+        "./node_modules/@chakra-ui/descendant/dist/declarations/src/*"
+      ]
+    }
+  },
+  "include": ["src"]
+}

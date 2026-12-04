@@ -1,0 +1,104 @@
+{
+  "name": "Список услуг",
+  "description": "Список услуг с кнопками подключения",
+  "messages": [
+    {
+      "version": "v0.9",
+      "createSurface": { "surfaceId": "service-list", "catalogId": "urn:atomic-a2ui:v1" }
+    },
+    {
+      "version": "v0.9",
+      "updateComponents": {
+        "surfaceId": "service-list",
+        "components": [
+          {
+            "id": "root",
+            "component": "Flex",
+            "direction": "column",
+            "gap": "4",
+            "p": "4",
+            "children": ["heading", "s1", "s2", "s3"]
+          },
+          { "id": "heading", "component": "Title", "text": "Доступные услуги", "size": "md" },
+          {
+            "id": "s1",
+            "component": "Flex",
+            "direction": "row",
+            "gap": "4",
+            "align": "center",
+            "justify": "space-between",
+            "children": ["s1-info", "s1-btn"]
+          },
+          {
+            "id": "s1-info",
+            "component": "Flex",
+            "direction": "column",
+            "gap": "0",
+            "children": ["s1-name", "s1-desc"]
+          },
+          { "id": "s1-name", "component": "Text", "text": "Страхование карты" },
+          { "id": "s1-desc", "component": "Caption", "text": "149 ₽ / мес" },
+          {
+            "id": "s1-btn",
+            "component": "Button",
+            "label": "Подключить",
+            "size": "sm",
+            "action": {
+              "event": { "name": "subscribe", "context": { "serviceId": "insurance-card" } }
+            }
+          },
+          {
+            "id": "s2",
+            "component": "Flex",
+            "direction": "row",
+            "gap": "4",
+            "align": "center",
+            "justify": "space-between",
+            "children": ["s2-info", "s2-btn"]
+          },
+          {
+            "id": "s2-info",
+            "component": "Flex",
+            "direction": "column",
+            "gap": "0",
+            "children": ["s2-name", "s2-desc"]
+          },
+          { "id": "s2-name", "component": "Text", "text": "Уведомления по SMS" },
+          { "id": "s2-desc", "component": "Caption", "text": "59 ₽ / мес" },
+          {
+            "id": "s2-btn",
+            "component": "Button",
+            "label": "Подключить",
+            "size": "sm",
+            "action": { "event": { "name": "subscribe", "context": { "serviceId": "sms-notify" } } }
+          },
+          {
+            "id": "s3",
+            "component": "Flex",
+            "direction": "row",
+            "gap": "4",
+            "align": "center",
+            "justify": "space-between",
+            "children": ["s3-info", "s3-btn"]
+          },
+          {
+            "id": "s3-info",
+            "component": "Flex",
+            "direction": "column",
+            "gap": "0",
+            "children": ["s3-name", "s3-desc"]
+          },
+          { "id": "s3-name", "component": "Text", "text": "Кэшбэк до 5%" },
+          { "id": "s3-desc", "component": "Caption", "text": "бесплатно на 3 месяца" },
+          {
+            "id": "s3-btn",
+            "component": "Button",
+            "label": "Включить",
+            "size": "sm",
+            "action": { "event": { "name": "subscribe", "context": { "serviceId": "cashback-5" } } }
+          }
+        ]
+      }
+    }
+  ]
+}

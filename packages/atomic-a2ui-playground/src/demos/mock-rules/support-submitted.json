@@ -1,0 +1,28 @@
+{
+  "event": "submit",
+  "messages": [
+    {
+      "version": "v0.9",
+      "updateDataModel": {
+        "surfaceId": "support-form",
+        "path": "/status",
+        "value": "Отправлено · номер обращения 48213"
+      }
+    },
+    {
+      "version": "v0.9",
+      "updateComponents": {
+        "surfaceId": "support-form",
+        "components": [
+          {
+            "id": "submit",
+            "component": "Button",
+            "label": "Отправлено",
+            "color": "secondary",
+            "action": { "event": { "name": "submit", "context": { "formId": "support-1" } } }
+          }
+        ]
+      }
+    }
+  ]
+}

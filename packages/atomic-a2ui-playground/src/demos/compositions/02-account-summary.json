@@ -1,0 +1,62 @@
+{
+  "name": "Сводка по счёту",
+  "description": "Сетка метрик с заголовком",
+  "messages": [
+    {
+      "version": "v0.9",
+      "createSurface": { "surfaceId": "account-summary", "catalogId": "urn:atomic-a2ui:v1" }
+    },
+    {
+      "version": "v0.9",
+      "updateComponents": {
+        "surfaceId": "account-summary",
+        "components": [
+          {
+            "id": "root",
+            "component": "Flex",
+            "direction": "column",
+            "gap": "4",
+            "p": "6",
+            "children": ["heading", "metrics", "note"]
+          },
+          { "id": "heading", "component": "Title", "text": "Счёт · ноябрь", "size": "lg" },
+          {
+            "id": "metrics",
+            "component": "Grid",
+            "columns": 3,
+            "gap": "6",
+            "children": ["balance", "income", "spent"]
+          },
+          {
+            "id": "balance",
+            "component": "Flex",
+            "direction": "column",
+            "gap": "1",
+            "children": ["balance-v", "balance-l"]
+          },
+          { "id": "balance-v", "component": "Title", "text": "128 900 ₽", "size": "xl" },
+          { "id": "balance-l", "component": "Caption", "text": "Текущий баланс" },
+          {
+            "id": "income",
+            "component": "Flex",
+            "direction": "column",
+            "gap": "1",
+            "children": ["income-v", "income-l"]
+          },
+          { "id": "income-v", "component": "Title", "text": "+74 300 ₽", "size": "xl" },
+          { "id": "income-l", "component": "Caption", "text": "Поступления" },
+          {
+            "id": "spent",
+            "component": "Flex",
+            "direction": "column",
+            "gap": "1",
+            "children": ["spent-v", "spent-l"]
+          },
+          { "id": "spent-v", "component": "Title", "text": "−41 650 ₽", "size": "xl" },
+          { "id": "spent-l", "component": "Caption", "text": "Списания" },
+          { "id": "note", "component": "Caption", "text": "Данные обновлены сегодня в 09:00" }
+        ]
+      }
+    }
+  ]
+}

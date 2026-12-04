@@ -1,0 +1,145 @@
+{
+  "name": "Оформление заказа",
+  "description": "Вложенная модель данных: заказчик, доставка, список позиций по шаблону, итоги и действие с привязанным контекстом",
+  "messages": [
+    {
+      "version": "v0.9",
+      "createSurface": { "surfaceId": "order-checkout", "catalogId": "urn:atomic-a2ui:v1" }
+    },
+    {
+      "version": "v0.9",
+      "updateDataModel": {
+        "surfaceId": "order-checkout",
+        "path": "/",
+        "value": {
+          "order": {
+            "id": "A-1042",
+            "customer": { "name": "Анна Иванова", "tier": "Gold" },
+            "delivery": { "city": "Москва", "address": "ул. Тверская, 7", "slot": "18:00–20:00" },
+            "items": [
+              { "title": "Кофе в зёрнах", "qty": "2 × 450 ₽", "total": "900 ₽" },
+              { "title": "Фильтры для кофеварки", "qty": "1 × 240 ₽", "total": "240 ₽" },
+              { "title": "Чайник стеклянный", "qty": "1 × 1 200 ₽", "total": "1 200 ₽" }
+            ],
+            "totals": { "sum": "2 340 ₽", "delivery": "0 ₽", "pay": "2 340 ₽" }
+          },
+          "status": "Ожидает подтверждения"
+        }
+      }
+    },
+    {
+      "version": "v0.9",
+      "updateComponents": {
+        "surfaceId": "order-checkout",
+        "components": [
+          {
+            "id": "root",
+            "component": "Flex",
+            "direction": "column",
+            "gap": "3",
+            "p": "4",
+            "children": ["heading", "customer", "delivery", "items", "totals", "status", "confirm"]
+          },
+          { "id": "heading", "component": "Title", "text": { "path": "/order/id" }, "size": "lg" },
+          {
+            "id": "customer",
+            "component": "Flex",
+            "direction": "column",
+            "gap": "0",
+            "children": ["customer-name", "customer-tier"]
+          },
+          {
+            "id": "customer-name",
+            "component": "Text",
+            "text": { "path": "/order/customer/name" }
+          },
+          {
+            "id": "customer-tier",
+            "component": "Caption",
+            "text": { "path": "/order/customer/tier" }
+          },
+          {
+            "id": "delivery",
+            "component": "Flex",
+            "direction": "column",
+            "gap": "0",
+            "children": ["delivery-city", "delivery-address", "delivery-slot"]
+          },
+          {
+            "id": "delivery-city",
+            "component": "Text",
+            "text": { "path": "/order/delivery/city" }
+          },
+          {
+            "id": "delivery-address",
+            "component": "Text",
+            "text": { "path": "/order/delivery/address" }
+          },
+          {
+            "id": "delivery-slot",
+            "component": "Caption",
+            "text": { "path": "/order/delivery/slot" }
+          },
+          {
+            "id": "items",
+            "component": "Flex",
+            "direction": "column",
+            "gap": "2",
+            "children": { "componentId": "item", "path": "/order/items" }
+          },
+          {
+            "id": "item",
+            "component": "Flex",
+            "direction": "row",
+            "gap": "4",
+            "align": "center",
+            "justify": "space-between",
+            "children": ["item-info", "item-total"]
+          },
+          {
+            "id": "item-info",
+            "component": "Flex",
+            "direction": "column",
+            "gap": "0",
+            "children": ["item-title", "item-qty"]
+          },
+          { "id": "item-title", "component": "Text", "text": { "path": "title" } },
+          { "id": "item-qty", "component": "Caption", "text": { "path": "qty" } },
+          { "id": "item-total", "component": "Text", "text": { "path": "total" } },
+          {
+            "id": "totals",
+            "component": "Flex",
+            "direction": "row",
+            "gap": "4",
+            "justify": "space-between",
+            "children": ["totals-label", "totals-pay"]
+          },
+          { "id": "totals-label", "component": "Caption", "text": "К оплате" },
+          {
+            "id": "totals-pay",
+            "component": "Title",
+            "text": { "path": "/order/totals/pay" },
+            "size": "md"
+          },
+          { "id": "status", "component": "Caption", "text": { "path": "/status" } },
+          {
+            "id": "confirm",
+            "component": "Button",
+            "label": "Подтвердить заказ",
+            "color": "primary",
+            "action": {
+              "event": {
+                "name": "confirm-order",
+                "context": {
+                  "orderId": { "path": "/order/id" },
+                  "customer": { "path": "/order/customer/name" },
+                  "pay": { "path": "/order/totals/pay" }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

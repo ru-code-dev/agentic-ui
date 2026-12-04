@@ -1,0 +1,14 @@
+{
+  "event": "subscribe",
+  "messages": [
+    {
+      "version": "v0.9",
+      "updateComponents": {
+        "surfaceId": "service-list",
+        "components": [
+          { "id": "heading", "component": "Title", "text": "Услуга подключена", "size": "md" }
+        ]
+      }
+    }
+  ]
+}

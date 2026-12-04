@@ -1,0 +1,18 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "module": "Preserve",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["node", "vite/client"],
+    "paths": {
+      "~/*": ["./src/*"],
+      // Chakra v1 declarations (a kit's types) import this raw `.ts` file.
+      "@chakra-ui/descendant/src/*": [
+        "./node_modules/@chakra-ui/descendant/dist/declarations/src/*"
+      ]
+    }
+  },
+  "include": ["src", "e2e", "scripts", "vite.config.ts", "playwright.config.ts"]
+}

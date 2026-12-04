@@ -1,0 +1,13 @@
+{
+  "event": "contact-member",
+  "messages": [
+    {
+      "version": "v0.9",
+      "updateDataModel": {
+        "surfaceId": "project-team",
+        "path": "/note",
+        "value": "Сообщение отправлено, ответ придёт на почту владельца проекта"
+      }
+    }
+  ]
+}

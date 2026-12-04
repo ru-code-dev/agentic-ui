@@ -1,0 +1,50 @@
+{
+  "name": "Flex",
+  "description": "Гибкая раскладка строки и столбца",
+  "messages": [
+    {
+      "version": "v0.9",
+      "createSurface": { "surfaceId": "flex-ex", "catalogId": "urn:atomic-a2ui:v1" }
+    },
+    {
+      "version": "v0.9",
+      "updateComponents": {
+        "surfaceId": "flex-ex",
+        "components": [
+          {
+            "id": "root",
+            "component": "Flex",
+            "direction": "column",
+            "gap": "4",
+            "children": ["row", "col"]
+          },
+          {
+            "id": "row",
+            "component": "Flex",
+            "direction": "row",
+            "gap": "2",
+            "align": "center",
+            "justify": "space-between",
+            "children": ["rowtitle", "rowbtn"]
+          },
+          { "id": "rowtitle", "component": "Title", "text": "Быстрые действия", "size": "md" },
+          {
+            "id": "rowbtn",
+            "component": "Button",
+            "label": "Настроить",
+            "action": { "event": { "name": "settings", "context": {} } }
+          },
+          {
+            "id": "col",
+            "component": "Flex",
+            "direction": "column",
+            "gap": "1",
+            "children": ["one", "two"]
+          },
+          { "id": "one", "component": "Text", "text": "Переводы по телефону" },
+          { "id": "two", "component": "Text", "text": "Автоплатежи" }
+        ]
+      }
+    }
+  ]
+}

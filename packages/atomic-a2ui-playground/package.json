@@ -1,0 +1,57 @@
+{
+  "name": "atomic-a2ui-playground",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsgo -p tsconfig.json && tsgo -p tsconfig.test.json",
+    "test": "vp test run --coverage --reporter=verbose"
+  },
+  "dependencies": {
+    "@a2ui/react": "0.14.0",
+    "@a2ui/web_core": "0.14.0",
+    "@agentic-ui/kit-settings": "workspace:*",
+    "atomic-a2ui": "workspace:*",
+    "react-markdown": "10.1.0",
+    "remark-breaks": "4.0.0"
+  },
+  "devDependencies": {
+    "@chakra-ui/descendant": "2.1.4",
+    "@chakra-ui/react": "1.8.9",
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@types/node": "24.12.4",
+    "@types/react": "18.3.31",
+    "@types/react-dom": "18.3.7",
+    "@vitest/coverage-v8": "4.1.9",
+    "framer-motion": "6.5.1",
+    "jsdom": "26.1.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "tsdown": "0.20.3",
+    "vite": "npm:@voidzero-dev/vite-plus-core@0.2.2",
+    "vite-plus": "0.2.2"
+  },
+  "peerDependencies": {
+    "@chakra-ui/react": "^1.8.0",
+    "@emotion/react": "^11.0.0",
+    "@emotion/styled": "^11.0.0",
+    "framer-motion": "^6.5.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "name": "Grid",
+  "description": "Сетка из равных колонок",
+  "messages": [
+    {
+      "version": "v0.9",
+      "createSurface": { "surfaceId": "grid-ex", "catalogId": "urn:atomic-a2ui:v1" }
+    },
+    {
+      "version": "v0.9",
+      "updateComponents": {
+        "surfaceId": "grid-ex",
+        "components": [
+          {
+            "id": "root",
+            "component": "Grid",
+            "columns": 3,
+            "gap": "4",
+            "children": ["m1", "m2", "m3"]
+          },
+          {
+            "id": "m1",
+            "component": "Flex",
+            "direction": "column",
+            "gap": "1",
+            "children": ["v1", "l1"]
+          },
+          { "id": "v1", "component": "Title", "text": "32 450 ₽", "size": "lg" },
+          { "id": "l1", "component": "Caption", "text": "Доход" },
+          {
+            "id": "m2",
+            "component": "Flex",
+            "direction": "column",
+            "gap": "1",
+            "children": ["v2", "l2"]
+          },
+          { "id": "v2", "component": "Title", "text": "18 200 ₽", "size": "lg" },
+          { "id": "l2", "component": "Caption", "text": "Расходы" },
+          {
+            "id": "m3",
+            "component": "Flex",
+            "direction": "column",
+            "gap": "1",
+            "children": ["v3", "l3"]
+          },
+          { "id": "v3", "component": "Title", "text": "14 250 ₽", "size": "lg" },
+          { "id": "l3", "component": "Caption", "text": "Экономия" }
+        ]
+      }
+    }
+  ]
+}

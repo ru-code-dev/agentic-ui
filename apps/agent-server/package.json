@@ -1,0 +1,13 @@
+{
+  "name": "@agentic-ui/agent-server",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "devDependencies": {
+    "@a2ui/agent": "0.0.2",
+    "@a2ui/web_core": "0.14.0",
+    "atomic-a2ui": "workspace:*",
+    "atomic-a2ui-playground": "workspace:*"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "event": "call",
+  "messages": [
+    {
+      "version": "v0.9",
+      "updateComponents": {
+        "surfaceId": "client-card",
+        "components": [
+          {
+            "id": "contacts",
+            "component": "Flex",
+            "direction": "column",
+            "gap": "1",
+            "children": ["phone", "email", "status"]
+          },
+          {
+            "id": "status",
+            "component": "Caption",
+            "text": "Звоним: +7 912 345-67-89…"
+          }
+        ]
+      }
+    }
+  ]
+}

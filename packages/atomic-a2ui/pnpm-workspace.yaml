@@ -1,0 +1,39 @@
+# atomic-a2ui installed on its own (an extracted copy, or `pnpm i` in this folder): the install settings of the
+# project. Inside the monorepo the root's pnpm-workspace.yaml holds the same settings (scripts/chakra-settings.mjs
+# fails when the two differ); pnpm reads only the root's there, so this file is never a warning.
+
+# Any unmet peer fails the install; every exception is named below.
+strictPeerDependencies: true
+
+peerDependencyRules:
+  allowAny:
+    - vite
+  allowedVersions:
+    vite: "*"
+    "react-remove-scroll>react": "18"
+    "react-remove-scroll>@types/react": "18"
+    "react-focus-lock>react": "18"
+    "@reach/alert>react": "18"
+    "@reach/alert>react-dom": "18"
+    "@reach/utils>react": "18"
+    "@reach/utils>react-dom": "18"
+    "@reach/visually-hidden>react": "18"
+    "@reach/visually-hidden>react-dom": "18"
+
+overrides:
+  vite: npm:@voidzero-dev/vite-plus-core@0.2.2
+  "@a2ui/markdown-it": 0.2.2
+
+packageExtensions:
+  vite-plus@*:
+    dependencies:
+      vite: npm:@voidzero-dev/vite-plus-core@0.2.2
+
+patchedDependencies:
+  "@chakra-ui/react@1.8.9": patches/@chakra-ui__react@1.8.9.patch
+  "@chakra-ui/toast@1.5.9": patches/@chakra-ui__toast@1.5.9.patch
+
+supportedArchitectures:
+  os: [current, darwin, linux]
+  cpu: [current, arm64]
+  libc: [current, glibc]
