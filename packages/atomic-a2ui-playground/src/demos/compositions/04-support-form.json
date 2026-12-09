@@ -1,0 +1,46 @@
+{
+  "name": "Заявка в поддержку",
+  "description": "Форма обращения с привязкой к данным",
+  "messages": [
+    {
+      "version": "v0.9",
+      "createSurface": { "surfaceId": "support-form", "catalogId": "urn:atomic-a2ui:v1" }
+    },
+    {
+      "version": "v0.9",
+      "updateDataModel": { "surfaceId": "support-form", "path": "/status", "value": "Черновик" }
+    },
+    {
+      "version": "v0.9",
+      "updateComponents": {
+        "surfaceId": "support-form",
+        "components": [
+          {
+            "id": "root",
+            "component": "Flex",
+            "direction": "column",
+            "gap": 4,
+            "p": 6,
+            "maxW": "384px",
+            "children": ["heading", "topic", "body", "status", "submit"]
+          },
+          { "id": "heading", "component": "Title", "text": "Обращение в поддержку", "size": "lg" },
+          { "id": "topic", "component": "Text", "text": "Тема: проблема с картой" },
+          {
+            "id": "body",
+            "component": "Text",
+            "text": "Опишите проблему: карта не проходит в метро."
+          },
+          { "id": "status", "component": "Caption", "text": { "path": "/status" } },
+          {
+            "id": "submit",
+            "component": "Button",
+            "label": "Отправить",
+            "color": "primary",
+            "action": { "event": { "name": "submit", "context": { "formId": "support-1" } } }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "name": "Карточка клиента",
+  "description": "Профиль клиента с действиями",
+  "messages": [
+    {
+      "version": "v0.9",
+      "createSurface": { "surfaceId": "client-card", "catalogId": "urn:atomic-a2ui:v1" }
+    },
+    {
+      "version": "v0.9",
+      "updateComponents": {
+        "surfaceId": "client-card",
+        "components": [
+          {
+            "id": "root",
+            "component": "Flex",
+            "direction": "column",
+            "gap": 4,
+            "p": 6,
+            "borderRadius": "lg",
+            "shadow": "md",
+            "maxW": "448px",
+            "children": ["header", "contacts", "actions"]
+          },
+          {
+            "id": "header",
+            "component": "Flex",
+            "direction": "column",
+            "gap": 1,
+            "children": ["name", "role"]
+          },
+          { "id": "name", "component": "Title", "text": "Анна Петрова", "size": "lg" },
+          { "id": "role", "component": "Caption", "text": "Премиальный клиент · с 2019 года" },
+          {
+            "id": "contacts",
+            "component": "Flex",
+            "direction": "column",
+            "gap": 1,
+            "children": ["phone", "email"]
+          },
+          { "id": "phone", "component": "Text", "text": "+7 912 345-67-89" },
+          { "id": "email", "component": "Text", "text": "anna.petrova@example.ru" },
+          {
+            "id": "actions",
+            "component": "Flex",
+            "direction": "row",
+            "gap": 2,
+            "children": ["call", "message"]
+          },
+          {
+            "id": "call",
+            "component": "Button",
+            "label": "Позвонить",
+            "color": "primary",
+            "action": { "event": { "name": "call", "context": { "clientId": "c-1024" } } }
+          },
+          {
+            "id": "message",
+            "component": "Button",
+            "label": "Написать",
+            "color": "secondary",
+            "action": { "event": { "name": "message", "context": { "clientId": "c-1024" } } }
+          }
+        ]
+      }
+    }
+  ]
+}

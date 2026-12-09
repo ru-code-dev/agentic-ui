@@ -1,0 +1,33 @@
+{
+  "name": "Caption",
+  "description": "Вспомогательные подписи",
+  "messages": [
+    {
+      "version": "v0.9",
+      "createSurface": { "surfaceId": "caption-ex", "catalogId": "urn:atomic-a2ui:v1" }
+    },
+    {
+      "version": "v0.9",
+      "updateComponents": {
+        "surfaceId": "caption-ex",
+        "components": [
+          {
+            "id": "root",
+            "component": "Flex",
+            "direction": "column",
+            "gap": 1,
+            "children": ["label", "hint", "note"]
+          },
+          { "id": "label", "component": "Title", "text": "Баланс", "size": "md" },
+          { "id": "hint", "component": "Caption", "text": "По состоянию на сегодня" },
+          {
+            "id": "note",
+            "component": "Caption",
+            "text": "Следующее списание 15 января",
+            "size": "xs"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "Text",
+  "description": "Текст с привязкой к данным",
+  "messages": [
+    {
+      "version": "v0.9",
+      "createSurface": { "surfaceId": "text-ex", "catalogId": "urn:atomic-a2ui:v1" }
+    },
+    {
+      "version": "v0.9",
+      "updateDataModel": { "surfaceId": "text-ex", "path": "/status", "value": "Заявка принята" }
+    },
+    {
+      "version": "v0.9",
+      "updateComponents": {
+        "surfaceId": "text-ex",
+        "components": [
+          {
+            "id": "root",
+            "component": "Flex",
+            "direction": "column",
+            "gap": 2,
+            "children": ["intro", "status"]
+          },
+          {
+            "id": "intro",
+            "component": "Text",
+            "text": "Вашу заявку на карту рассмотрят в течение двух рабочих дней."
+          },
+          { "id": "status", "component": "Text", "text": { "path": "/status" } }
+        ]
+      }
+    }
+  ]
+}

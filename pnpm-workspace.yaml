@@ -1,0 +1,38 @@
+packages:
+  - "packages/*"
+  - "apps/*"
+
+# Any unmet peer fails the install; every exception is named below.
+strictPeerDependencies: true
+
+peerDependencyRules:
+  # `vite` resolves to vite-plus-core (same rule as ru-code): its version string is 0.2.2,
+  # so every `vite@^x` peer of a Vite plugin would otherwise read as unmet.
+  allowAny:
+    - vite
+  allowedVersions:
+    vite: "*"
+
+overrides:
+  # One `vite` everywhere — the core vite-plus ships — same rule as ru-code: the override covers
+  # dependencies, the extension below makes vite-plus provide it so vitest's `vite` peer resolves to it.
+  vite: npm:@voidzero-dev/vite-plus-core@0.2.2
+  # js-tokens of @vitest/coverage-v8 → ast-v8-to-istanbul pinned (the same line in atomic's own pnpm-workspace.yaml).
+  "ast-v8-to-istanbul>js-tokens": 10.0.0
+  # One React tree in the workspace (ATOMIC-R10): atomic's devDependencies pin the floor of its peer range (18.2.0),
+  # which its own lockfile keeps for the standalone proof's "alone" phase; linked into the workspace, it takes the
+  # playground's React, so the kit's and the playground's tests and bundles hold one React and one @a2ui/react.
+  react: 18.3.1
+  react-dom: 18.3.1
+
+packageExtensions:
+  vite-plus@*:
+    dependencies:
+      vite: npm:@voidzero-dev/vite-plus-core@0.2.2
+
+# The repo folder is shared between macOS (owner) and a Linux VM (CI/agents): install native
+# binaries (tsgo, oxlint, rolldown, …) for both, so either side runs without reinstalling.
+supportedArchitectures:
+  os: [current, darwin, linux]
+  cpu: [current, arm64]
+  libc: [current, glibc]

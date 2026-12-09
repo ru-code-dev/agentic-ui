@@ -1,0 +1,163 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+@import "tailwindcss";
+
+/* Kit-aware theme (PG-19, DEC-088): `:root` is light (the default kit's), `.dark` on <html> is the dark shell
+   of a dark kit. The kit selector toggles the class; `dark:` variants trigger on `.dark`. */
+@custom-variant dark (&:is(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --radius: 0.625rem;
+  --background: #ffffff;
+  --foreground: #18181b;
+  --sidebar: #fafafa;
+  --panel: #f4f4f6;
+  --card: #ffffff;
+  --card-foreground: #18181b;
+  --popover: #ffffff;
+  --popover-foreground: #18181b;
+  --primary: #18181b;
+  --primary-foreground: #fafafa;
+  --secondary: #f4f4f6;
+  --secondary-foreground: #18181b;
+  --muted: #f4f4f6;
+  --muted-foreground: #71717a;
+  --accent: #f1f1f4;
+  --accent-foreground: #18181b;
+  --brand: #6366f1;
+  --brand-foreground: #ffffff;
+  --destructive: #ef4444;
+  --destructive-foreground: #dc2626;
+  --info: #3b82f6;
+  --info-foreground: #2563eb;
+  --success: #10b981;
+  --success-foreground: #059669;
+  --warning: #f59e0b;
+  --warning-foreground: #b45309;
+  --border: rgb(0 0 0 / 0.09);
+  --input: rgb(0 0 0 / 0.14);
+  --ring: rgb(99 102 241 / 0.5);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #09090b;
+  --foreground: #ededef;
+  --sidebar: #0c0c0e;
+  --panel: #0f0f12;
+  --card: #131316;
+  --card-foreground: #ededef;
+  --popover: #16161a;
+  --popover-foreground: #ededef;
+  --primary: #ededef;
+  --primary-foreground: #09090b;
+  --secondary: #1c1c21;
+  --secondary-foreground: #ededef;
+  --muted: #1a1a1f;
+  --muted-foreground: #8b8b94;
+  --accent: #1c1c22;
+  --accent-foreground: #ededef;
+  --brand: #7c8cff;
+  --brand-foreground: #0b0b10;
+  --destructive: #ef4444;
+  --destructive-foreground: #f87171;
+  --info: #3b82f6;
+  --info-foreground: #60a5fa;
+  --success: #10b981;
+  --success-foreground: #34d399;
+  --warning: #f59e0b;
+  --warning-foreground: #fbbf24;
+  --border: rgb(255 255 255 / 0.07);
+  --input: rgb(255 255 255 / 0.1);
+  --ring: rgb(124 140 255 / 0.55);
+}
+
+@theme inline {
+  --font-sans:
+    "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    sans-serif;
+  --font-mono:
+    "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
+    monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-sidebar: var(--sidebar);
+  --color-panel: var(--panel);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  /* Code shows the characters as typed (no `=>` → arrow ligatures). */
+  code,
+  pre,
+  .font-mono,
+  .cm-editor {
+    font-variant-ligatures: none;
+  }
+  ::selection {
+    background: rgb(124 140 255 / 0.3);
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(255 255 255 / 0.12) transparent;
+  }
+}
+
+/* Shiki output inherits the panel background. */
+.shiki,
+.shiki span {
+  background-color: transparent !important;
+}
+
+/* A host chat's messages (integration/host-chat-frame.tsx): the integration's code stays what a host writes and
+   renders bare surfaces and failure notes between the host's bubbles; here a surface reads as an assistant card and
+   a failure note as an assistant error bubble. A surface's root element is `display: contents` (inline style of
+   the A2UI renderer), which draws no box: here it is made a block so the card shows. */
+.host-messages > :not(p, [data-chat-end]) {
+  display: block !important;
+  @apply w-full self-start overflow-hidden rounded-xl border bg-(--kit-page-bg) shadow-xs/5;
+}
+.host-messages > p[role="alert"] {
+  @apply max-w-[85%] self-start rounded-2xl rounded-bl-md border border-destructive/30 bg-destructive/[0.07] px-3.5 py-2 text-[12.5px] leading-relaxed text-destructive-foreground;
+}

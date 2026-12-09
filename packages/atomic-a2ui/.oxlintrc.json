@@ -1,0 +1,76 @@
+{
+  "ignorePatterns": ["dist", "node_modules", "coverage", "lint/fixtures"],
+  "plugins": ["eslint", "oxc", "react", "unicorn", "typescript", "import"],
+  "jsPlugins": ["./lint/oxlint-plugin.mjs"],
+  "categories": {
+    "correctness": "warn",
+    "suspicious": "warn",
+    "perf": "warn"
+  },
+  "rules": {
+    "react-in-jsx-scope": "off",
+    "eslint/no-shadow": "off",
+    "eslint/no-await-in-loop": "off",
+    "eslint/no-underscore-dangle": "off",
+    "import/no-namespace": "error",
+    "atomic/no-export-star": "error",
+    "atomic/effect-block-body": "error",
+    "import/no-unassigned-import": "warn",
+    "atomic/schema-type-only": "error",
+    "atomic/styles-in-components-only": "error"
+  },
+  "overrides": [
+    {
+      "files": ["src/**/*.{ts,tsx}"],
+      "rules": {
+        "eslint/no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@chakra-ui/*",
+                  "@emotion/*",
+                  "framer-motion",
+                  "styled-components",
+                  "**/*.css"
+                ],
+                "message": "atomic-a2ui renders plain elements with inline styles: no UI library, no CSS-in-JS, no CSS file."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/components/*/schema.ts"],
+      "rules": {
+        "eslint/no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@chakra-ui/*",
+                  "@emotion/*",
+                  "framer-motion",
+                  "styled-components",
+                  "**/*.css",
+                  "react",
+                  "react-dom",
+                  "@a2ui/react",
+                  "@a2ui/react/*",
+                  "**/component",
+                  "**/component.tsx",
+                  "**/render/*",
+                  "**/styles/*"
+                ],
+                "message": "atomic-a2ui: a schema.ts is Zod-only (zod, @a2ui/web_core and the contract helpers): no UI library, no React, no component, no style table."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

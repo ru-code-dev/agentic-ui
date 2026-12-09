@@ -1,0 +1,71 @@
+{
+  "name": "Button",
+  "description": "Кнопка с действием",
+  "messages": [
+    {
+      "version": "v0.9",
+      "createSurface": {
+        "surfaceId": "btn-ex",
+        "catalogId": "urn:atomic-a2ui:v1"
+      }
+    },
+    {
+      "version": "v0.9",
+      "updateComponents": {
+        "surfaceId": "btn-ex",
+        "components": [
+          {
+            "id": "root",
+            "component": "Flex",
+            "direction": "column",
+            "gap": 2,
+            "children": ["intents", "danger"]
+          },
+          {
+            "id": "intents",
+            "component": "Flex",
+            "direction": "row",
+            "gap": 2,
+            "children": ["primary", "secondary"]
+          },
+          {
+            "id": "primary",
+            "component": "Button",
+            "label": "Оформить",
+            "color": "primary",
+            "action": {
+              "event": {
+                "name": "submit",
+                "context": {}
+              }
+            }
+          },
+          {
+            "id": "secondary",
+            "component": "Button",
+            "label": "Отмена",
+            "color": "secondary",
+            "action": {
+              "event": {
+                "name": "cancel",
+                "context": {}
+              }
+            }
+          },
+          {
+            "id": "danger",
+            "component": "Button",
+            "label": "Удалить",
+            "color": "danger",
+            "action": {
+              "event": {
+                "name": "delete",
+                "context": {}
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

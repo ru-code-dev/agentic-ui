@@ -1,0 +1,349 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`every registered component renders as its committed snapshot > Button: a minimal instance (its required props from its schema, or its sample.json) 1`] = `
+<a2ui-react-button
+  style="display: contents;"
+>
+  <button
+    style="border-radius: 6px; font-family: inherit; font-weight: 600; line-height: 1.2; cursor: pointer; background: rgb(49, 130, 206); color: rgb(255, 255, 255); padding: 8px 16px; font-size: 16px;"
+    type="button"
+  >
+    label
+  </button>
+</a2ui-react-button>
+`;
+
+exports[`every registered component renders as its committed snapshot > Button: every size token (xxs, xs, sm, md, lg, xl, xxl) 1`] = `
+<div>
+  <a2ui-react-button
+    style="display: contents;"
+  >
+    <button
+      style="border-radius: 6px; font-family: inherit; font-weight: 600; line-height: 1.2; cursor: pointer; background: rgb(49, 130, 206); color: rgb(255, 255, 255); padding: 4px 8px; font-size: 10px;"
+      type="button"
+    >
+      label
+    </button>
+  </a2ui-react-button>
+  <a2ui-react-button
+    style="display: contents;"
+  >
+    <button
+      style="border-radius: 6px; font-family: inherit; font-weight: 600; line-height: 1.2; cursor: pointer; background: rgb(49, 130, 206); color: rgb(255, 255, 255); padding: 4px 8px; font-size: 12px;"
+      type="button"
+    >
+      label
+    </button>
+  </a2ui-react-button>
+  <a2ui-react-button
+    style="display: contents;"
+  >
+    <button
+      style="border-radius: 6px; font-family: inherit; font-weight: 600; line-height: 1.2; cursor: pointer; background: rgb(49, 130, 206); color: rgb(255, 255, 255); padding: 6px 12px; font-size: 14px;"
+      type="button"
+    >
+      label
+    </button>
+  </a2ui-react-button>
+  <a2ui-react-button
+    style="display: contents;"
+  >
+    <button
+      style="border-radius: 6px; font-family: inherit; font-weight: 600; line-height: 1.2; cursor: pointer; background: rgb(49, 130, 206); color: rgb(255, 255, 255); padding: 8px 16px; font-size: 16px;"
+      type="button"
+    >
+      label
+    </button>
+  </a2ui-react-button>
+  <a2ui-react-button
+    style="display: contents;"
+  >
+    <button
+      style="border-radius: 6px; font-family: inherit; font-weight: 600; line-height: 1.2; cursor: pointer; background: rgb(49, 130, 206); color: rgb(255, 255, 255); padding: 8px 16px; font-size: 18px;"
+      type="button"
+    >
+      label
+    </button>
+  </a2ui-react-button>
+  <a2ui-react-button
+    style="display: contents;"
+  >
+    <button
+      style="border-radius: 6px; font-family: inherit; font-weight: 600; line-height: 1.2; cursor: pointer; background: rgb(49, 130, 206); color: rgb(255, 255, 255); padding: 12px 24px; font-size: 20px;"
+      type="button"
+    >
+      label
+    </button>
+  </a2ui-react-button>
+  <a2ui-react-button
+    style="display: contents;"
+  >
+    <button
+      style="border-radius: 6px; font-family: inherit; font-weight: 600; line-height: 1.2; cursor: pointer; background: rgb(49, 130, 206); color: rgb(255, 255, 255); padding: 12px 24px; font-size: 24px;"
+      type="button"
+    >
+      label
+    </button>
+  </a2ui-react-button>
+</div>
+`;
+
+exports[`every registered component renders as its committed snapshot > Caption: a minimal instance (its required props from its schema, or its sample.json) 1`] = `
+<a2ui-react-caption
+  style="display: contents;"
+>
+  <p
+    style="margin: 0px 0px 0px 0px; color: rgb(113, 128, 150); font-size: 12px;"
+  >
+    text
+  </p>
+</a2ui-react-caption>
+`;
+
+exports[`every registered component renders as its committed snapshot > Caption: every size token (xxs, xs, sm, md, lg, xl, xxl) 1`] = `
+<div>
+  <a2ui-react-caption
+    style="display: contents;"
+  >
+    <p
+      style="margin: 0px 0px 0px 0px; color: rgb(113, 128, 150); font-size: 10px;"
+    >
+      text
+    </p>
+  </a2ui-react-caption>
+  <a2ui-react-caption
+    style="display: contents;"
+  >
+    <p
+      style="margin: 0px 0px 0px 0px; color: rgb(113, 128, 150); font-size: 12px;"
+    >
+      text
+    </p>
+  </a2ui-react-caption>
+  <a2ui-react-caption
+    style="display: contents;"
+  >
+    <p
+      style="margin: 0px 0px 0px 0px; color: rgb(113, 128, 150); font-size: 14px;"
+    >
+      text
+    </p>
+  </a2ui-react-caption>
+  <a2ui-react-caption
+    style="display: contents;"
+  >
+    <p
+      style="margin: 0px 0px 0px 0px; color: rgb(113, 128, 150); font-size: 16px;"
+    >
+      text
+    </p>
+  </a2ui-react-caption>
+  <a2ui-react-caption
+    style="display: contents;"
+  >
+    <p
+      style="margin: 0px 0px 0px 0px; color: rgb(113, 128, 150); font-size: 18px;"
+    >
+      text
+    </p>
+  </a2ui-react-caption>
+  <a2ui-react-caption
+    style="display: contents;"
+  >
+    <p
+      style="margin: 0px 0px 0px 0px; color: rgb(113, 128, 150); font-size: 20px;"
+    >
+      text
+    </p>
+  </a2ui-react-caption>
+  <a2ui-react-caption
+    style="display: contents;"
+  >
+    <p
+      style="margin: 0px 0px 0px 0px; color: rgb(113, 128, 150); font-size: 24px;"
+    >
+      text
+    </p>
+  </a2ui-react-caption>
+</div>
+`;
+
+exports[`every registered component renders as its committed snapshot > Flex: a minimal instance (its required props from its schema, or its sample.json) 1`] = `
+<a2ui-react-flex
+  style="display: contents;"
+>
+  <div
+    style="display: flex;"
+  />
+</a2ui-react-flex>
+`;
+
+exports[`every registered component renders as its committed snapshot > Grid: a minimal instance (its required props from its schema, or its sample.json) 1`] = `
+<a2ui-react-grid
+  style="display: contents;"
+>
+  <div
+    style="display: grid;"
+  />
+</a2ui-react-grid>
+`;
+
+exports[`every registered component renders as its committed snapshot > Text: a minimal instance (its required props from its schema, or its sample.json) 1`] = `
+<a2ui-react-text
+  style="display: contents;"
+>
+  <p
+    style="margin: 0px 0px 0px 0px; font-size: 16px;"
+  >
+    text
+  </p>
+</a2ui-react-text>
+`;
+
+exports[`every registered component renders as its committed snapshot > Text: every size token (xxs, xs, sm, md, lg, xl, xxl) 1`] = `
+<div>
+  <a2ui-react-text
+    style="display: contents;"
+  >
+    <p
+      style="margin: 0px 0px 0px 0px; font-size: 10px;"
+    >
+      text
+    </p>
+  </a2ui-react-text>
+  <a2ui-react-text
+    style="display: contents;"
+  >
+    <p
+      style="margin: 0px 0px 0px 0px; font-size: 12px;"
+    >
+      text
+    </p>
+  </a2ui-react-text>
+  <a2ui-react-text
+    style="display: contents;"
+  >
+    <p
+      style="margin: 0px 0px 0px 0px; font-size: 14px;"
+    >
+      text
+    </p>
+  </a2ui-react-text>
+  <a2ui-react-text
+    style="display: contents;"
+  >
+    <p
+      style="margin: 0px 0px 0px 0px; font-size: 16px;"
+    >
+      text
+    </p>
+  </a2ui-react-text>
+  <a2ui-react-text
+    style="display: contents;"
+  >
+    <p
+      style="margin: 0px 0px 0px 0px; font-size: 18px;"
+    >
+      text
+    </p>
+  </a2ui-react-text>
+  <a2ui-react-text
+    style="display: contents;"
+  >
+    <p
+      style="margin: 0px 0px 0px 0px; font-size: 20px;"
+    >
+      text
+    </p>
+  </a2ui-react-text>
+  <a2ui-react-text
+    style="display: contents;"
+  >
+    <p
+      style="margin: 0px 0px 0px 0px; font-size: 24px;"
+    >
+      text
+    </p>
+  </a2ui-react-text>
+</div>
+`;
+
+exports[`every registered component renders as its committed snapshot > Title: a minimal instance (its required props from its schema, or its sample.json) 1`] = `
+<a2ui-react-title
+  style="display: contents;"
+>
+  <h2
+    style="margin: 0px 0px 0px 0px; font-weight: 700; line-height: 1.2; font-size: 20px;"
+  >
+    text
+  </h2>
+</a2ui-react-title>
+`;
+
+exports[`every registered component renders as its committed snapshot > Title: every size token (xxs, xs, sm, md, lg, xl, xxl) 1`] = `
+<div>
+  <a2ui-react-title
+    style="display: contents;"
+  >
+    <h2
+      style="margin: 0px 0px 0px 0px; font-weight: 700; line-height: 1.2; font-size: 10px;"
+    >
+      text
+    </h2>
+  </a2ui-react-title>
+  <a2ui-react-title
+    style="display: contents;"
+  >
+    <h2
+      style="margin: 0px 0px 0px 0px; font-weight: 700; line-height: 1.2; font-size: 12px;"
+    >
+      text
+    </h2>
+  </a2ui-react-title>
+  <a2ui-react-title
+    style="display: contents;"
+  >
+    <h2
+      style="margin: 0px 0px 0px 0px; font-weight: 700; line-height: 1.2; font-size: 14px;"
+    >
+      text
+    </h2>
+  </a2ui-react-title>
+  <a2ui-react-title
+    style="display: contents;"
+  >
+    <h2
+      style="margin: 0px 0px 0px 0px; font-weight: 700; line-height: 1.2; font-size: 16px;"
+    >
+      text
+    </h2>
+  </a2ui-react-title>
+  <a2ui-react-title
+    style="display: contents;"
+  >
+    <h2
+      style="margin: 0px 0px 0px 0px; font-weight: 700; line-height: 1.2; font-size: 18px;"
+    >
+      text
+    </h2>
+  </a2ui-react-title>
+  <a2ui-react-title
+    style="display: contents;"
+  >
+    <h2
+      style="margin: 0px 0px 0px 0px; font-weight: 700; line-height: 1.2; font-size: 20px;"
+    >
+      text
+    </h2>
+  </a2ui-react-title>
+  <a2ui-react-title
+    style="display: contents;"
+  >
+    <h2
+      style="margin: 0px 0px 0px 0px; font-weight: 700; line-height: 1.2; font-size: 24px;"
+    >
+      text
+    </h2>
+  </a2ui-react-title>
+</div>
+`;
